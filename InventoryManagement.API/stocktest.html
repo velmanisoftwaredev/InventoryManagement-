@@ -1,0 +1,26 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Stock Alert Test</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.5/signalr.min.js"></script>
+</head>
+<body>
+    <h2>Low Stock Alert Monitor</h2>
+    <div id="alerts" style="color:red; font-size:18px;"></div>
+
+    <script>
+        //SIGNALR
+        let connection = new signalR.HubConnectionBuilder()
+            .withUrl("/notificationhub").build();
+
+        connection.on("ReceiveLowStockAlert", (productName, quantity) => {
+            const div = document.getElementById("alerts");
+            div.innerHTML += `<p>⚠️ LOW STOCK: ${productName} — only ${quantity} left!</p>`;
+        });
+
+        connection.start()
+            .then(() => console.log("Connected to SignalR"))
+            .catch(err => console.error(err));
+    </script>
+</body>
+</html>
